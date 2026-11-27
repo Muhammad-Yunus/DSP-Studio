@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Play, RotateCcw, Square } from 'lucide-react';
+import { MessageSquare, Play, RotateCcw, Square } from 'lucide-react';
+import { AiChatDrawer, GeneratedFlowPayload } from './components/AiChatDrawer';
 import { BlockCatalog } from './components/BlockCatalog';
 import { BlockInspector } from './components/BlockInspector';
 import { FlowCanvas } from './components/FlowCanvas';
@@ -41,6 +42,7 @@ export default function App() {
 
   const [autoRun, setAutoRun] = useState(true);
   const [liveMode, setLiveMode] = useState(false);
+  const [chatOpen, setChatOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<ModalTab>(null);
 
   const runCounterRef = useRef(1);
@@ -221,6 +223,28 @@ export default function App() {
       executeSimulation(data.nodes, data.edges, nextCfg, false);
     },
     [config, executeSimulation]
+  );
+
+  const handleApplyGeneratedFlow = useCallback(
+    (flow: GeneratedFlowPayload) => {
+      setLiveMode(false);
+      const nextNodes = flow.nodes.map((n) => ({ ...n, params: { ...n.params } }));
+      const nextEdges = flow.edges.map((e) => ({ ...e }));
+      const nextConfig: SimulationConfig = {
+        ...DEFAULT_CONFIG,
+        ...flow.config,
+        seedOffset: 0,
+      };
+      setNodes(nextNodes);
+      setEdges(nextEdges);
+      setConfig(nextConfig);
+      setProbeAId(flow.probeAId || nextNodes[nextNodes.length - 1]?.id || null);
+      setProbeBId(flow.probeBId || null);
+      setSelectedNodeId(flow.probeAId || nextNodes[0]?.id || null);
+      setSelectedEdgeId(null);
+      executeSimulation(nextNodes, nextEdges, nextConfig, false);
+    },
+    [executeSimulation]
   );
 
   const selectedNode = useMemo(
@@ -410,6 +434,19 @@ export default function App() {
             Clear
           </button>
 
+          <button
+            type="button"
+            onClick={() => setChatOpen((v) => !v)}
+            className={`px-2.5 py-1 text-xs font-medium border rounded transition-colors inline-flex items-center gap-1.5 whitespace-nowrap ${
+              chatOpen
+                ? 'bg-blue-600 text-white border-blue-600'
+                : 'bg-white text-slate-700 border-slate-200 hover:border-blue-500 hover:text-blue-700'
+            }`}
+          >
+            <MessageSquare className="w-3 h-3" />
+            AI Flow Chat
+          </button>
+
           <span className="text-slate-300" aria-hidden="true">|</span>
 
           <div className="text-[11px] font-mono tabular-nums whitespace-nowrap">
@@ -464,6 +501,15 @@ export default function App() {
           onSelectNode={setSelectedNodeId}
           onSetProbeA={setProbeAId}
           onSetProbeB={setProbeBId}
+        />
+
+        <AiChatDrawer
+          open={chatOpen}
+          onClose={() => setChatOpen(false)}
+          nodes={nodes}
+          edges={edges}
+          config={config}
+          onApplyFlow={handleApplyGeneratedFlow}
         />
       </div>
 

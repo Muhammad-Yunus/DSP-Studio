@@ -1,15 +1,17 @@
 <div align="center">
 
-# DSP Studio
+<h1>DSP Studio</h1>
 
-**Visual flow-node Digital Signal Processing & RF simulation workbench with real-time FFT frequency-domain spectrum, zoomable time-domain oscilloscope, and I/Q constellation diagnostics.**
+<p><strong>Visual flow-node Digital Signal Processing &amp; RF simulation workbench with real-time FFT frequency-domain spectrum, zoomable time-domain oscilloscope, and I/Q constellation diagnostics.</strong></p>
 
-[![React](https://img.shields.io/badge/React-19.0-2563EB?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.0-0284C7?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.3-475569?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-0891B2?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![DSP Engine](https://img.shields.io/badge/DSP_Catalog-25_Blocks-0F172A?style=flat-square)](#apps-system-architecture)
-[![FFT](https://img.shields.io/badge/FFT-Radix--2_Cooley--Tukey-1D4ED8?style=flat-square)](#apps-system-architecture)
+<p align="center">
+  <a href="https://react.dev/"><img src="docs/badges/react.svg" alt="React 19.0" height="22" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="docs/badges/typescript.svg" alt="TypeScript 7.0" height="22" /></a>
+  <a href="https://vite.dev/"><img src="docs/badges/vite.svg" alt="Vite 8.3" height="22" /></a>
+  <a href="https://tailwindcss.com/"><img src="docs/badges/tailwind.svg" alt="Tailwind CSS v4" height="22" /></a>
+  <a href="#apps-system-architecture"><img src="docs/badges/dsp-catalog.svg" alt="DSP Catalog 25 Blocks" height="22" /></a>
+  <a href="#apps-system-architecture"><img src="docs/badges/fft.svg" alt="FFT Radix-2 Cooley-Tukey" height="22" /></a>
+</p>
 
 </div>
 
@@ -18,7 +20,7 @@
 ## Visual Overview
 
 <p>
-  <img src="docs/workbench-overview.png" alt="DSP Studio Visual Workbench with Flow Graph, Dual-Trace FFT Spectrum, Zoomable Waveform, and Constellation" width="100%" />
+  <img src="docs/workbench-overview.png" alt="DSP Studio Visual Workbench with Flow Graph, AI Flow Assistant, Dual-Trace FFT Spectrum, Zoomable Waveform, and Constellation" width="100%" />
 </p>
 
 <table>
@@ -43,11 +45,13 @@
 ```text
 dsp-studio/
 ├── docs/                                # Documentation screenshots & visual assets
+│   ├── badges/                          # Local SVG shield badges for README
 │   ├── workbench-overview.png           # Main workbench (canvas + multi-domain analyzer)
 │   ├── signal-presets.png               # Presets browser modal
 │   └── block-reference-iq-mixer.png     # Block reference & digital I/Q mixer diagram
 ├── src/
 │   ├── components/
+│   │   ├── AiChatDrawer.tsx             # Conversational AI Flow Assistant drawer
 │   │   ├── BlockCatalog.tsx             # Searchable 25-block DSP/RF library sidebar
 │   │   ├── BlockInspector.tsx           # Parameter sliders, numeric inputs & node telemetry
 │   │   ├── FlowCanvas.tsx               # Pan/zoom node graph editor & Bezier wire router
@@ -62,6 +66,8 @@ dsp-studio/
 │   ├── App.tsx                          # Workbench shell, global calibration & live sweep loop
 │   ├── index.css                        # Tailwind CSS v4 config, grid surface & animations
 │   └── main.tsx                         # React DOM root mount
+├── server.ts                            # Express server (Vite middleware in dev + /api/dsp-chat proxy)
+├── .env.example                         # AI_CHAT, AI_TOKEN, AI_MODEL & APP_URL templates
 ├── index.html                           # Document metadata & typography (Plus Jakarta Sans / IBM Plex Mono)
 ├── package.json                         # Scripts and dependencies
 ├── tsconfig.json                        # TypeScript compiler configuration
@@ -171,15 +177,18 @@ npm run preview
 
 `npm run build` outputs a self-contained static web application in `dist/` with no runtime server dependency required for DSP simulation.
 
-### Option 1: Static Hosting (Vercel / Netlify / Cloudflare Pages)
+### Option 1: Full-Stack Node.js Hosting (Recommended for AI Flow Chat)
 
-- **Build command**: `npm run build`
-- **Output directory**: `dist`
-- **Node version**: `20`
+Run the Express server (`server.ts`) which serves the compiled `dist/` frontend and handles `POST /api/dsp-chat` against any OpenAI-compatible provider:
 
-### Option 2: GitHub Pages / Nginx / Caddy
+```bash
+npm run build
+NODE_ENV=production AI_CHAT="https://api.openai.com/v1" AI_TOKEN="your-token" AI_MODEL="gpt-4o-mini" npm start
+```
 
-Serve the generated `dist/` folder directly from any static web server or CDN:
+### Option 2: Static Hosting (Client-Only DSP Workbench)
+
+If deploying without the AI Flow Chat backend, serve `dist/` directly via Vercel, Netlify, Cloudflare Pages, or Nginx:
 
 ```nginx
 server {

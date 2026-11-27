@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="76" height="22" role="img" aria-label="Vite: 8.3">
+  <title>Vite: 8.3</title>
+  <rect width="38" height="22" fill="#1E293B" rx="3"/>
+  <rect x="38" width="38" height="22" fill="#475569" rx="3"/>
+  <rect x="38" width="4" height="22" fill="#475569"/>
+  <rect x="34" width="4" height="22" fill="#1E293B"/>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="19" y="15">Vite</text>
+    <text x="57" y="15" font-weight="600">8.3</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="22" role="img" aria-label="React: 19.0">
+  <title>React: 19.0</title>
+  <rect width="48" height="22" fill="#1E293B" rx="3"/>
+  <rect x="48" width="40" height="22" fill="#2563EB" rx="3"/>
+  <rect x="48" width="4" height="22" fill="#2563EB"/>
+  <rect x="44" width="4" height="22" fill="#1E293B"/>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11">
+    <text x="24" y="15">React</text>
+    <text x="68" y="15" font-weight="600">19.0</text>
+  </g>
+</svg>

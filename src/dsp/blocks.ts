@@ -1,4 +1,4 @@
-import { BlockCategory, BlockDefinition } from './types';
+import type { BlockCategory, BlockDefinition } from './types.ts';
 
 export const CATEGORY_META: Record<
   BlockCategory,
