@@ -1,0 +1,6 @@
+{
+  "name": "DSPsim",
+  "description": "Visual flow-node Digital Signal Processing and RF simulator with modular DSP block catalog, real-time FFT frequency-domain spectrum analyzer, time-domain waveform viewer, and constellation/EVM diagnostics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
